@@ -18,6 +18,7 @@
   - 不设 `PYTHONPATH=src` 会 `ModuleNotFoundError: No module named 'tasklib'`（包未安装）。
 - 样例日志：`examples/sample.log`（含 INFO/WARN/ERROR 各一行），可直接拿来跑：
   `PYTHONPATH=src python3 -m tasklib.cli summary examples/sample.log` → 每行 `LEVEL 数量`。
+- `filter` 子命令（T4）：`PYTHONPATH=src python3 -m tasklib.cli filter <min_level> <logfile>` → 每行一条 message（如 `filter WARN examples/sample.log` 输出两行）。
 - 无服务、无数据库、无配置文件、无环境变量。
 
 ## 2. 能测试
