@@ -46,7 +46,8 @@
 - 3. 提交本次 HANDOFF 回填：`git add HANDOFF.md && git commit -m "回填 §1 commit hash"` → 验收：`git status --short` 无输出
 - 4. ~~写 `TASKS.md`~~ **已完成（2026-12-27）**：T1–T5 五个原子任务，每个带验收命令；`AGENTS.md` 加 WIP=1 规则 → 验收：`TASKS.md` 存在且每条有可执行验收命令
 - 5. ~~做 T1（制表符分隔）~~ **已完成（2026-12-27）**：`tests/test_parser.py` 9 条，`TESTS passed=9 failed=0`
-- 6. 做 `TASKS.md` 的 T2（时间戳合法范围校验）：状态 → 进行中 → 写测试 → 改 `_looks_like_time` → `verify.py` → 提交 → 验收：`TESTS passed=10 failed=0`，`VERIFY_EXIT_CODE=0`
+- 6. ~~做 T2（时间戳合法范围校验）~~ **已完成（2026-12-27）**：`TESTS passed=10 failed=0`
+- 7. 做 `TASKS.md` 的 T3（`summary` 按级别排序输出）：验收 `TESTS passed=11 failed=0`，`VERIFY_EXIT_CODE=0`
 
 ## 5. 冲突 / 已知不一致（由恢复者填）
 

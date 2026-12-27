@@ -21,7 +21,7 @@ class LogRecord:
   - 过期条件：若未来改为结构化格式（如 JSON 日志），本条作废。
 - 分隔符：整行含制表符 `\t` 时按 `\t` 切分 4 段，否则按空格切分（T1，2026-12-27）。
 - 字段不足 4 段 → `ValueError("bad line: ...")`。
-- 时间戳必须是 `YYYY-MM-DD HH:MM:SS`（`_looks_like_time` 校验），否则 `ValueError`。
+- 时间戳必须是 `YYYY-MM-DD HH:MM:SS`，且日期/时间在合法范围内（`_looks_like_time` 用 `datetime` 校验：13 月、32 日、25 点、61 秒都拒绝），否则 `ValueError`（T2，2026-12-27）。
   - 来源：坏时间戳会带歪下游统计。
   - 过期条件：接入标准日志库、由其统一校验时，可删本条。
 
@@ -52,4 +52,3 @@ class LogRecord:
 
 ## 待做 / 已知不足
 
-- `_looks_like_time` 不校验日期/时间的合法范围（如 13 月、25 点）。

@@ -37,7 +37,9 @@ def parse_line(line: str) -> LogRecord:
 
 
 def _looks_like_time(timestamp: str) -> bool:
-    """极简的时间格式检查：`YYYY-MM-DD HH:MM:SS`。"""
+    """时间检查：格式 `YYYY-MM-DD HH:MM:SS`，且日期/时间在合法范围内（T2）。"""
+    from datetime import datetime
+
     date_part, _, time_part = timestamp.partition(" ")
     d = date_part.split("-")
     t = time_part.split(":")
@@ -45,7 +47,13 @@ def _looks_like_time(timestamp: str) -> bool:
         return False
     if not all(part.isdigit() for part in d + t):
         return False
-    return len(d[0]) == 4 and len(d[1]) == 2 and len(d[2]) == 2
+    if not (len(d[0]) == 4 and len(d[1]) == 2 and len(d[2]) == 2):
+        return False
+    try:
+        datetime(int(d[0]), int(d[1]), int(d[2]), int(t[0]), int(t[1]), int(t[2]))
+    except ValueError:
+        return False
+    return True
 
 
 def parse_log(text: str) -> List[LogRecord]:

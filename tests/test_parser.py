@@ -72,3 +72,20 @@ def test_parse_line_tab_separated():
     assert rec.level == "INFO"
     assert rec.timestamp == "2026-01-02 10:00:00"
     assert rec.message == "a  b"
+
+
+def test_parse_line_rejects_out_of_range_time():
+    for bad in (
+        "2026-13-45 25:99:99 INFO x",
+        "2026-01-02 10:00:60 INFO x",
+        "2026-01-02 10:00:00 INFO ok",
+    ):
+        if bad.endswith("ok"):
+            assert parse_line(bad).level == "INFO"
+        else:
+            try:
+                parse_line(bad)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("should reject %r" % bad)
