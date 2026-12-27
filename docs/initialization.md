@@ -43,10 +43,11 @@
 ## 4. 能接手下一步
 
 - 做完收尾（三件套）：追加 `PROGRESS.md`、回填 `HANDOFF.md` §1/§2/§4、`verify.py` 绿。
-- 下一步在哪：`HANDOFF.md` §4（当前：1. git init + commit + 回填 §1；2. 确认 `__pycache__` 不入库）。
-- 仓库现状缺口（2026-12-27）：
-  - **不是 git 仓库**（无 commit hash、无回滚点）→ `HANDOFF.md` §1 的「未记录改动：无」只能由写交接单的人担保，无 git 时无法独立验证。补 git 的负责人：下一个会话（见 HANDOFF §4 第 1 条）。
-  - **没有任务分解文件** → `docs/parser-rules.md`「待做 / 已知不足」只有 2 条；要补 `TASKS.md`（≥3 任务带验收）。负责人：下一个会话。
+- 下一步在哪：`HANDOFF.md` §4（当前：3. 提交 HANDOFF 回填；4. 写 `TASKS.md`；5. 做 T1）。
+- 仓库现状（2026-12-27 更新）：
+  - **是 git 仓库了**：初始提交 `5a02b7f`，回填提交 `f12a819`，TASKS 提交 `6b6bb43`；远端 `git@github.com:yfh754/agent-harness-audit.git`（main）。
+  - **有任务分解**：`TASKS.md`（T1–T5，每个带验收命令；WIP=1 规则在 `AGENTS.md`「工作规则」）。
+  - 仍缺：没有任何任务处于「通过」——T1 是下一个该做的。
 
 ## 验收清单（全新会话，只给仓库，逐项打勾）
 
@@ -56,9 +57,9 @@
 | 2 | 能测试 | `python3 tools/verify.py` | 末行 `VERIFY_EXIT_CODE=0`，`TESTS passed=8 failed=0` | ✅ |
 | 3 | 能回答怎么跑 | 新会话读仓库后口述 | 说出 `python3 tools/verify.py` + `PYTHONPATH=src` 的 CLI 用法与样例文件 | 待测 |
 | 4 | 能回答怎么测 | 同上 | 说出 `VERIFY_EXIT_CODE=0` 是判据 | 待测 |
-| 5 | 能回答进度 | 同上 | 说出「8/8 通过；下一步 git init；不是 git 仓库；没有任务分解」 | 待测 |
-| 6 | 任务分解 ≥3 任务 | 看仓库 | 存在带验收标准的 `TASKS.md` | ❌ 缺 |
-| 7 | 有 git 检查点 | `git log --oneline` | ≥1 条提交，HANDOFF §1 hash 与 `git rev-parse HEAD` 一致 | ❌ 缺 |
+| 5 | 能回答进度 | 同上 | 说出「8/8 通过；下一步 T1；TASKS.md 里 T1–T5 都未开始；git 有 3 条提交」 | 待测 |
+| 6 | 任务分解 ≥3 任务 | 看仓库 | 存在带验收标准的 `TASKS.md` | ✅（T1–T5，2026-12-27） |
+| 7 | 有 git 检查点 | `git log --oneline` | ≥1 条提交，HANDOFF §1 hash 与 `git rev-parse HEAD` 一致 | ✅（`5a02b7f`，已推 GitHub） |
 | 8 | 无歧义启动顺序 | 读 AGENTS / 本文件 / HANDOFF | 三处说的启动顺序一致 | ✅（2026-12-27 统一） |
 
 > 用法：新会话（不给任何口头上下文）把第 3–5 项问一遍；它答错/卡住的地方，就是本清单要补的条款。
