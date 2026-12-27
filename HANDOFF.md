@@ -47,7 +47,8 @@
 - 4. ~~写 `TASKS.md`~~ **已完成（2026-12-27）**：T1–T5 五个原子任务，每个带验收命令；`AGENTS.md` 加 WIP=1 规则 → 验收：`TASKS.md` 存在且每条有可执行验收命令
 - 5. ~~做 T1（制表符分隔）~~ **已完成（2026-12-27）**：`tests/test_parser.py` 9 条，`TESTS passed=9 failed=0`
 - 6. ~~做 T2（时间戳合法范围校验）~~ **已完成（2026-12-27）**：`TESTS passed=10 failed=0`
-- 7. 做 `TASKS.md` 的 T3（`summary` 按级别排序输出）：验收 `TESTS passed=11 failed=0`，`VERIFY_EXIT_CODE=0`
+- 7. ~~做 T3（`summary` 按级别排序输出）~~ **已完成（2026-12-27）**：`TESTS passed=11 failed=0`
+- 8. 做 `TASKS.md` 的 T4（CLI `filter` 子命令）：验收 `python3 -m tasklib.cli filter WARN examples/sample.log` 输出两行 + `VERIFY_EXIT_CODE=0`
 
 ## 5. 冲突 / 已知不一致（由恢复者填）
 

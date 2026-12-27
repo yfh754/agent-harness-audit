@@ -13,3 +13,4 @@
 - 2026-12-27 第四轮：更新 `docs/initialization.md` 验收表——第 6 项（TASKS.md）与第 7 项（git 检查点）由 ❌ 改 ✅；§4 现状改为「是 git 仓库 / 有任务分解 / 仍缺一个已通过的任务」。verify → 8/8，VERIFY_EXIT_CODE=0。
 - 2026-12-27 T1（制表符分隔）通过：`parse_line` 整行含 `\t` 时按 `\t` 切 4 段；新增 `test_parse_line_tab_separated`；`docs/parser-rules.md` 删掉「不支持制表符」并补规则；`TASKS.md` T1 状态 → 通过。verify → TESTS passed=9 failed=0，VERIFY_EXIT_CODE=0。
 - 2026-12-27 T2（时间戳合法范围）通过：`_looks_like_time` 加 `datetime` 范围校验；新增 `test_parse_line_rejects_out_of_range_time`；`TASKS.md` T2 → 通过；parser-rules 更新。verify → TESTS passed=10 failed=0，VERIFY_EXIT_CODE=0。
+- 2026-12-27 T3（summary 排序）通过：`summary` 返回键顺序固定 INFO→WARN→ERROR，未知级别排后；新增 `test_summary_orders_levels`；`TASKS.md` T3 → 通过。verify → TESTS passed=11 failed=0，VERIFY_EXIT_CODE=0。

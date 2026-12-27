@@ -89,3 +89,15 @@ def test_parse_line_rejects_out_of_range_time():
                 pass
             else:
                 raise AssertionError("should reject %r" % bad)
+
+
+def test_summary_orders_levels():
+    from tasklib.parser import summary
+
+    recs = [
+        parse_line("2026-01-02 10:00:02 ERROR e"),
+        parse_line("2026-01-02 10:00:00 INFO i"),
+        parse_line("2026-01-02 10:00:01 WARN w"),
+    ]
+    assert list(summary(recs)) == ["INFO", "WARN", "ERROR"]
+    assert summary(recs) == {"INFO": 1, "WARN": 1, "ERROR": 1}

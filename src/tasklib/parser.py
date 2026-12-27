@@ -98,8 +98,14 @@ def filter_by_level(text: str, min_level: str) -> List[LogRecord]:
 
 
 def summary(records: List[LogRecord]) -> dict:
-    """按 level 计数。"""
-    out = {}
+    """按 level 计数；键顺序固定为 INFO → WARN → ERROR（T3），未知级别按出现顺序排在最后。"""
+    counts = {}
     for r in records:
-        out[r.level] = out.get(r.level, 0) + 1
+        counts[r.level] = counts.get(r.level, 0) + 1
+    out = {}
+    for level in ("INFO", "WARN", "ERROR"):
+        if level in counts:
+            out[level] = counts.pop(level)
+    for level, n in counts.items():          # 未知级别保持首次出现顺序（T5 会改为按字典序）
+        out[level] = n
     return out

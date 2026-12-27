@@ -38,6 +38,11 @@ class LogRecord:
   - 续行时**保留**下一行的前导空白（`message += raw_line`，不做 strip）。
   - 若将来要改这两条，先在 `DECISIONS.md` 记一条，再改测试。
 
+## summary(records) -> dict
+
+- 按 level 计数；键顺序固定 `INFO → WARN → ERROR`，未知级别排在后面（T3，2026-12-27）。
+- `summary` 是内部工具（不在 `__all__`），需要时 `from tasklib.parser import summary`。
+
 ## filter_by_level(text, min_level) -> list[LogRecord]
 
 - 级别序：`INFO(0) < WARN(1) < ERROR(2)`（`_LEVEL_RANK`）。
