@@ -14,9 +14,9 @@
 
 ## 1. 仓库状态
 
-- commit hash：**无 git**（`D:\agent\agent-harness-audit` 不是 git 仓库）
-- 工作区是否干净：不适用（无 git）
-- 未记录改动：无（`PROGRESS.md` 已更新到 8/8；AGENTS.md/docs/DECISIONS.md/initialization.md 均已记入）。⚠️ 无 git 时此条只能由写交接单的人担保，无法独立验证
+- commit hash：`5a02b7febe718ecafe02179122d1b496179e6e7e`（`git log --oneline` → `5a02b7f 初始提交…`）
+- 工作区是否干净：不干净（写完本文件后 HANDOFF.md 有未提交改动；提交它即干净）
+- 未记录改动：无（`PROGRESS.md` 已更新到 8/8；AGENTS.md/docs/DECISIONS.md/initialization.md 均已记入）。已纳入 git，可用 `git diff` 校验
 - 悬空引用：无（`docs/progress-log.md` 已把 `_ablation/backup/` 改成仓库外路径；`README.md` 删掉了不存在的 `audit/` 行）
 - 过期描述：已订正——AGENTS.md 行数、PROGRESS 的「待做」、HANDOFF §1 的 45 行已于 2026-12-27 更新
 - 最近一次改动（一句话）：2026-12-27 加 `docs/initialization.md`（启动就绪清单，含运行环境/启动顺序）、`examples/sample.log`、AGENTS.md 启动顺序统一 + HANDOFF 路由行；此前：续行合并 + `filter_by_level`（8 条测试）、重写 AGENTS.md + docs/ + DECISIONS.md
@@ -41,8 +41,10 @@
 
 ## 4. 下一步行动（每条 = 动词 + 对象 + 验收）
 
-- 1. 给项目初始化 git：`git init` → `git config user.name` / `git config user.email`（local 即可）→ `git add -A` → `git commit -m "初始提交"` → 把 `git rev-parse HEAD` 的结果写回 §1「commit hash」（这一步是在提交**之后**改 HANDOFF.md，属于下一笔未提交改动，正常）→ 验收：`git log --oneline` 有 1 条，且 §1「commit hash」与 `git rev-parse HEAD` 一致
-- 2. 确认 `__pycache__` 不入库 → 验收：`git ls-files | grep __pycache__` 无输出
+- 1. ~~给项目初始化 git~~ **已完成（2026-12-27）**：初始提交 `5a02b7f`，§1 已回填 → 验收：`git log --oneline` 1 条，§1 与 `git rev-parse HEAD` 一致
+- 2. ~~确认 `__pycache__` 不入库~~ **已完成**：`git ls-files | grep __pycache__` 无输出
+- 3. 提交本次 HANDOFF 回填：`git add HANDOFF.md && git commit -m "回填 §1 commit hash"` → 验收：`git status --short` 无输出
+- 4. 按 `第五讲-第六讲-深化任务计划.md` 做任务 4：写 `TASKS.md`（≥3 任务带验收标准）→ 验收：文件存在且每个任务有可执行验收命令
 
 ## 5. 冲突 / 已知不一致（由恢复者填）
 
