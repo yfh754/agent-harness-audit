@@ -65,3 +65,10 @@ def test_filter_by_level_invalid_min_level():
         pass
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_parse_line_tab_separated():
+    rec = parse_line("2026-01-02\t10:00:00\tINFO\ta  b")
+    assert rec.level == "INFO"
+    assert rec.timestamp == "2026-01-02 10:00:00"
+    assert rec.message == "a  b"

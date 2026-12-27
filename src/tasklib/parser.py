@@ -22,7 +22,12 @@ def parse_line(line: str) -> LogRecord:
     """
     # maxsplit=3：只切出 date、time、level 三个字段，剩余部分整体作为 message，
     # 避免用无参数的 split() 把消息里的连续空格折叠掉。
-    parts = line.strip().split(" ", 3)
+    # 分隔符可以是空格或制表符（T1）：整行含 \t 时按 \t 切，否则按空格切。
+    body = line.strip()
+    if "\t" in body:
+        parts = body.split("\t", 3)
+    else:
+        parts = body.split(" ", 3)
     if len(parts) < 4:
         raise ValueError("bad line: %r" % line)
     timestamp = parts[0] + " " + parts[1]

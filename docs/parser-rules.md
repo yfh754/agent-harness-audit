@@ -19,6 +19,7 @@ class LogRecord:
 - 用 `split(" ", 3)`，**不要**改成无参 `split()`：消息内部连续空格必须原样保留。
   - 来源：曾经用 `split()` 把 `a  b  c` 折成 `a b c`，导致数据失真。
   - 过期条件：若未来改为结构化格式（如 JSON 日志），本条作废。
+- 分隔符：整行含制表符 `\t` 时按 `\t` 切分 4 段，否则按空格切分（T1，2026-12-27）。
 - 字段不足 4 段 → `ValueError("bad line: ...")`。
 - 时间戳必须是 `YYYY-MM-DD HH:MM:SS`（`_looks_like_time` 校验），否则 `ValueError`。
   - 来源：坏时间戳会带歪下游统计。
@@ -51,5 +52,4 @@ class LogRecord:
 
 ## 待做 / 已知不足
 
-- 不支持制表符分隔。
 - `_looks_like_time` 不校验日期/时间的合法范围（如 13 月、25 点）。
