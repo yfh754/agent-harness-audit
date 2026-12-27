@@ -1,0 +1,4 @@
+# 样例日志：给 CLI 与手工测试用
+2026-01-02 10:00:00 INFO task 42 done
+2026-01-02 10:00:05 WARN retry 1 for task 43
+2026-01-02 10:00:10 ERROR task 44 failed
