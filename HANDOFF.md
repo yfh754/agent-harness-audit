@@ -49,7 +49,8 @@
 - 6. ~~做 T2（时间戳合法范围校验）~~ **已完成（2026-12-27）**：`TESTS passed=10 failed=0`
 - 7. ~~做 T3（`summary` 按级别排序输出）~~ **已完成（2026-12-27）**：`TESTS passed=11 failed=0`
 - 8. ~~做 T4（CLI `filter` 子命令）~~ **已完成（2026-12-27）**：`filter WARN examples/sample.log` 输出两行，退出码 0
-- 9. 做 `TASKS.md` 的 T5（未知级别在 summary 里单独计数，按字典序排在已知级别后）：验收 `TESTS passed=12 failed=0`，`VERIFY_EXIT_CODE=0`
+- 9. ~~做 T5（未知级别在 summary 里单独计数）~~ **已完成（2026-12-27）**：`TESTS passed=12 failed=0`
+- 10. `TASKS.md` 的 T1–T5 已全部通过，暂无可做的下一步——等新增 `TASKS.md` 任务或做第五讲练习 3（混合策略对比）
 
 ## 5. 冲突 / 已知不一致（由恢复者填）
 

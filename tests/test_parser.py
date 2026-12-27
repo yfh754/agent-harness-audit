@@ -101,3 +101,23 @@ def test_summary_orders_levels():
     ]
     assert list(summary(recs)) == ["INFO", "WARN", "ERROR"]
     assert summary(recs) == {"INFO": 1, "WARN": 1, "ERROR": 1}
+
+
+def test_summary_unknown_level():
+    from tasklib.parser import summary
+
+    recs = [
+        parse_line("2026-01-02 10:00:00 INFO i"),
+        parse_line("2026-01-02 10:00:01 DEBUG d"),
+        parse_line("2026-01-02 10:00:02 TRACE t"),
+        parse_line("2026-01-02 10:00:03 ERROR e"),
+    ]
+    # 已知级别按 INFO→WARN→ERROR，未知级别按字典序排在后面
+    assert summary(recs) == {"INFO": 1, "ERROR": 1, "DEBUG": 1, "TRACE": 1}
+    assert list(summary(recs)) == ["INFO", "ERROR", "DEBUG", "TRACE"]
+    recs2 = [
+        parse_line("2026-01-02 10:00:01 TRACE t"),
+        parse_line("2026-01-02 10:00:00 DEBUG d"),
+        parse_line("2026-01-02 10:00:00 WARN w"),
+    ]
+    assert list(summary(recs2)) == ["WARN", "DEBUG", "TRACE"]

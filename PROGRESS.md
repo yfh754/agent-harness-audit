@@ -15,3 +15,4 @@
 - 2026-12-27 T2（时间戳合法范围）通过：`_looks_like_time` 加 `datetime` 范围校验；新增 `test_parse_line_rejects_out_of_range_time`；`TASKS.md` T2 → 通过；parser-rules 更新。verify → TESTS passed=10 failed=0，VERIFY_EXIT_CODE=0。
 - 2026-12-27 T3（summary 排序）通过：`summary` 返回键顺序固定 INFO→WARN→ERROR，未知级别排后；新增 `test_summary_orders_levels`；`TASKS.md` T3 → 通过。verify → TESTS passed=11 failed=0，VERIFY_EXIT_CODE=0。
 - 2026-12-27 T4（CLI filter）通过：`src/tasklib/cli.py` 新增 `filter <min_level> <logfile>`（非法 min_level → stderr + 退出码 2）；`filter WARN examples/sample.log` 输出两行；`TASKS.md` T4 → 通过；initialization.md 补用法。verify → TESTS passed=11 failed=0，VERIFY_EXIT_CODE=0。
+- 2026-12-27 T5（未知级别计数）通过：`summary` 未知级别按字典序排已知之后；新增 `test_summary_unknown_level`；`TASKS.md` T5 → 通过（T1–T5 全通过，无进行中任务）。verify → TESTS passed=12 failed=0，VERIFY_EXIT_CODE=0。

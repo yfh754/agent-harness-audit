@@ -40,7 +40,7 @@ class LogRecord:
 
 ## summary(records) -> dict
 
-- 按 level 计数；键顺序固定 `INFO → WARN → ERROR`，未知级别排在后面（T3，2026-12-27）。
+- 按 level 计数；键顺序固定 `INFO → WARN → ERROR`，未知级别（如 DEBUG/TRACE）也计数并按字典序排在后面（T3 + T5，2026-12-27）。
 - `summary` 是内部工具（不在 `__all__`），需要时 `from tasklib.parser import summary`。
 
 ## filter_by_level(text, min_level) -> list[LogRecord]
