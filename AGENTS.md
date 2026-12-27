@@ -8,6 +8,13 @@ Python 3.x（3.10 / 3.11 均可）。
 - 唯一启动顺序：读 `AGENTS.md` → 读 `docs/initialization.md` → 读 `PROGRESS.md` → 读 `HANDOFF.md` → 读 `DECISIONS.md` → 跑 `python3 tools/verify.py` 确认基线一致。
 - 只读审计 / 评估：不改任何文件，不发 §5；其余同上。
 
+## 工作规则（WIP=1）
+
+- 每次只做一个功能点（`TASKS.md` 里一个任务）；当前任务验收通过后才能开始下一个。
+- 不要在实现功能 A 时「顺便」重构功能 B；范围外的事另开任务。
+- 没有可执行的验证证据（`verify.py` 输出）不得把任务标「通过」。
+- 任务状态见 `TASKS.md`；改了状态/做了任务后追加 `PROGRESS.md` 并提交一次 git。
+
 ## 快速开始
 
 - 验证全部测试（唯一验证入口）：`python3 tools/verify.py`
@@ -33,6 +40,7 @@ Python 3.x（3.10 / 3.11 均可）。
 | `docs/verification.md` | 跑 `tools/verify.py` 失败或改 `tools/**` 时 |
 | `docs/progress-log.md` | 记录或查阅 `PROGRESS.md` 时 |
 | `DECISIONS.md` | 做或查设计决策时 |
+| `TASKS.md` | 选任务 / 改任务状态 / 判断能否开始下一个时 |
 | `HANDOFF.md` | 任何时候（唯一交接单；接手、下班、判断下一步） |
 | `docs/initialization.md` | 新会话进入项目 / 交接接手 / 判断能否开工时 |
 
